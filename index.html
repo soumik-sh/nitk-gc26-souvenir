@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NITK GC'26 ALUMNI Souvenir</title>
+
+<!--
+  ============================================================================
+  NITK GC'26 ALUMNI Souvenir — Gold + Black Edition
+  Design Thinking showcase + NITK Campus & Alumni ordering + Custom Studio
+  ----------------------------------------------------------------------------
+  HOW TO RUN: keep this file next to an `assets/` folder and open it in Chrome.
+
+  REQUIRED IMAGES (assets/):
+    pack-front.png     packaging front  ("Welcome Alumni")
+    pack-right.png     packaging right triangular side
+    pack-back.png      packaging back   ("NITK Global Convention '26")
+    pack-left.png      packaging left triangular side
+    pack-open.png      packaging opened, light OFF
+    pack-open-lit.png  packaging opened, light ON
+    acrylic-lit.png    lit acrylic sheet on its stand
+    acrylic-warm.png   lit acrylic sheet in warm glow (hero zoom + click target)
+    nitk-beach.jpg     NITK lighthouse at golden hour (band, slider, gallery)
+  OPTIONAL (shown if present, hidden cleanly if missing):
+    pack-back-3q.png, design-lineart.jpg, design-dieline.png,
+    nitk-beach-2.jpg, nitk-beach-3.jpg, nitk-beach-4.jpg, team-photo.jpg
+  OTHER NITK DESIGNS SUBPAGE (assets/other-designs/):
+    Copy all 18 image files from "Design Photos for Website.zip" into
+    assets/other-designs/ (editable in OTHER_DESIGNS below).
+
+  OFFLINE SAFETY: all styling this page uses is inlined in the <style> block
+  below. The Tailwind CDN script is ALSO loaded when online. Google Fonts falls
+  back to system serif/sans fonts when offline.
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* ---------------------------------------------------------------------------
+   0. DESIGN TOKENS — GOLD + BLACK PALETTE
+--------------------------------------------------------------------------- */
+:root{
+  --gold:#f3c969;
+  --gold-soft:rgba(243,201,105,.55);
+  --gold-deep:#c4912c;
+  --ink:#050507;
+  --text:#ece7dc;
+  --muted:rgba(236,231,220,.62);
+  --glass-fill:rgba(255,255,255,.045);
+  --glass-edge:rgba(255,255,255,.13);
+  --radius:22px;
+}
+
+/* ---------------------------------------------------------------------------
+   1. BASE
+--------------------------------------------------------------------------- */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 750px at 12% -10%,rgba(243,201,105,.18),transparent 62%),
+    radial-gradient(900px 700px at 105% 35%,rgba(196,145,44,.14),transparent 60%),
+    radial-gradient(900px 800px at 40% 115%,rgba(215,164,58,.13),transparent 62%),
+    radial-gradient(600px 400px at 70% 60%,rgba(243,201,105,.06),transparent 70%),
+    linear-gradient(160deg,#09090b 0%,#030304 45%,#0d0a06 100%);
+  background-attachment:fixed;
+  overflow-x:clip;
+}
+.font-display{font-family:'Cinzel',Georgia,'Times New Roman',serif;letter-spacing:.04em}
+.text-gold{color:var(--gold)}
+.text-muted{color:var(--muted)}
+::selection{background:rgba(243,201,105,.35)}
+
+/* ---------------------------------------------------------------------------
+   2. BACKGROUND PARTICLE CANVAS + VIEWPORT GLOW BORDER
+--------------------------------------------------------------------------- */
+#particles{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.viewport-border{
+  position:fixed;inset:6px;border-radius:18px;pointer-events:none;z-index:60;
+  border:1px solid rgba(255,214,110,.38);
+  box-shadow:
+    0 0 18px rgba(255,200,80,.22),
+    inset 0 0 26px rgba(255,200,80,.16);
+}
+main,footer{position:relative;z-index:1}
+
+/* ---------------------------------------------------------------------------
+   3. CRYSTAL GLASS (Exact preserved UI glassmorphism)
+--------------------------------------------------------------------------- */
+.glass{
+  position:relative;
+  background:linear-gradient(140deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.012) 45%,rgba(255,255,255,.025) 100%);
+  -webkit-backdrop-filter:blur(5px) saturate(160%);
+  backdrop-filter:blur(5px) saturate(160%);
+  border:1px solid var(--glass-edge);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,240,200,.38),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    0 24px 60px -20px rgba(0,0,0,.68);
+}
+.glass::before{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(243,201,105,.85),rgba(255,255,255,.9),rgba(243,201,105,.85),transparent);
+  opacity:.55;pointer-events:none;border-radius:2px;
+}
+.glass-strong{
+  background:linear-gradient(140deg,rgba(20,18,14,.74),rgba(7,7,9,.82));
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  backdrop-filter:blur(12px) saturate(160%);
+}
+
+.btn-gold{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  padding:.62rem 1.15rem;border-radius:999px;font-weight:600;font-size:.88rem;
+  color:#1b1406;background:linear-gradient(180deg,#ffe29a,#e7b24a);
+  border:1px solid rgba(255,236,170,.9);
+  box-shadow:0 0 22px rgba(243,201,105,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .25s,box-shadow .25s;
+}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 0 34px rgba(243,201,105,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;color:var(--text);
+  background:rgba(255,255,255,.05);border:1px solid var(--glass-edge);transition:background .25s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* ---------------------------------------------------------------------------
+   4. NAVBAR
+--------------------------------------------------------------------------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));border-radius:999px}
+.nav a.navlink{text-decoration:none;font-size:.84rem;color:var(--muted);padding:.45rem .8rem;border-radius:999px;transition:color .2s,background .2s;white-space:nowrap}
+.nav a.navlink:hover,.nav a.navlink.active{color:var(--gold);background:rgba(243,201,105,.09)}
+.mobile-menu{display:none}
+.mobile-menu.open{display:flex}
+
+/* ---------------------------------------------------------------------------
+   5. HERO — SCROLL-SCRUBBED UNBOXING (Untouched choreography)
+--------------------------------------------------------------------------- */
+#hero{position:relative;height:720vh}
+.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(560px,80vw);height:min(66vh,620px);perspective:1400px;transform-style:preserve-3d;margin-top:4vh}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity;backface-visibility:hidden}
+.layer img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));user-select:none;-webkit-user-drag:none}
+.floor-glow{position:absolute;left:50%;bottom:-3%;width:70%;height:40px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(243,201,105,.38),rgba(243,201,105,0));filter:blur(6px);pointer-events:none;transition:opacity .3s}
+#acrylicLayer{cursor:pointer}
+#acrylicLayer img{filter:drop-shadow(0 0 40px rgba(255,214,140,.38)) drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.click-hint{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;padding:.45rem .9rem;border-radius:999px;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(243,201,105,.35)}50%{box-shadow:0 0 0 10px rgba(243,201,105,0)}}
+
+.hero-title{position:absolute;top:110px;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none}
+.side-chip{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);font-size:.82rem;padding:.5rem 1rem;border-radius:999px;white-space:nowrap}
+.steps{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:.72rem;color:var(--muted);transition:color .3s}
+.step i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;display:block}
+.step.on{color:var(--gold)}
+.step.on i{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.scroll-cue{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.callout{position:absolute;width:240px;padding:16px 18px;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+.callout h4{font-size:.9rem;font-weight:600;color:var(--gold);margin:0 0 4px}
+.callout p{font-size:.8rem;color:var(--muted);margin:0;line-height:1.45}
+.callout.show{opacity:1;pointer-events:auto}
+#c1{left:calc(50% - 560px);top:22%} #c2{left:calc(50% - 560px);top:56%}
+#c3{right:calc(50% - 560px);top:22%} #c4{right:calc(50% - 560px);top:56%}
+@media (max-width:1180px){
+  #c1,#c2{left:24px} #c3,#c4{right:24px}
+}
+@media (max-width:900px){
+  .callout{width:44vw;padding:10px 12px}
+  .callout p{display:none}
+  #c1{left:12px;top:auto;bottom:16vh} #c3{right:12px;top:auto;bottom:16vh}
+  #c2{left:12px;top:auto;bottom:7vh}  #c4{right:12px;top:auto;bottom:7vh}
+  .steps{display:none}
+  .stage{height:56vh}
+}
+
+/* ---------------------------------------------------------------------------
+   6. IMAGE FRAMES
+--------------------------------------------------------------------------- */
+.frame{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden}
+.frame img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.65));transition:transform .6s}
+.frame:hover img{transform:scale(1.04)}
+.frame.wide{aspect-ratio:16/10}
+.img-missing{display:flex!important;align-items:center;justify-content:center;text-align:center;font-size:.78rem;color:var(--muted);
+  border:1px dashed rgba(243,201,105,.35);border-radius:14px;width:100%;height:100%;padding:16px}
+.cap{font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------------------------------------------------------------------------
+   7. SCROLL REVEAL
+--------------------------------------------------------------------------- */
+.reveal{opacity:0;transform:translateY(46px) scale(.985);filter:blur(4px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* ---------------------------------------------------------------------------
+   8. ACCORDION
+--------------------------------------------------------------------------- */
+.acc-item{overflow:hidden}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;text-align:left;cursor:pointer;background:none;border:0;color:var(--text)}
+.acc-btn .chev{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--glass-edge);transition:transform .45s,background .3s}
+.acc-item.open .chev{transform:rotate(180deg);background:rgba(243,201,105,.15)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-body{padding:0 26px 24px;color:var(--muted);font-size:.93rem;line-height:1.7}
+.acc-body li{margin:.35rem 0}
+.acc-body ul,ul.text-muted{list-style:disc;padding-left:1.2rem}
+.acc-body strong{color:var(--text);font-weight:600}
+
+/* ---------------------------------------------------------------------------
+   9. MODALS
+--------------------------------------------------------------------------- */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,7,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal.open{display:flex;animation:fade .35s ease}
+.modal-card{width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.close-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid var(--glass-edge);color:var(--text);z-index:2}
+.field{width:100%;box-sizing:border-box;padding:.75rem .95rem;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--glass-edge);color:var(--text);font-size:.92rem;font-family:inherit;outline:none;transition:border .2s,box-shadow .2s}
+.field:focus{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(243,201,105,.15)}
+select.field option{background:#0e0c08;color:var(--text)}
+textarea.field{resize:vertical;min-height:88px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--glass-edge);background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s}
+.opt:has(input:checked){border-color:var(--gold-soft);background:rgba(243,201,105,.08)}
+.opt input{accent-color:#e7b24a;margin-top:3px}
+.err{color:#ff9b85;font-size:.78rem;min-height:1em;margin-top:4px}
+.pass{border-radius:20px;overflow:hidden;border:1px solid rgba(243,201,105,.5);background:linear-gradient(135deg,rgba(243,201,105,.13),rgba(255,255,255,.025) 50%,rgba(196,145,44,.09))}
+.pass-tear{border-top:1px dashed rgba(243,201,105,.45)}
+.gal-main{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.thumb{width:84px;height:60px;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--glass-edge);opacity:.6;transition:opacity .2s,border .2s}
+.thumb.on{opacity:1;border-color:var(--gold)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+/* ---------------------------------------------------------------------------
+   9b. ETCHING-vs-REALITY SLIDER
+--------------------------------------------------------------------------- */
+.compare{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#070709;--pos:50%;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .cmp-top{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#1d140a,#060608 75%);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .cmp-top img{object-fit:contain;padding:6%}
+.compare .cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:linear-gradient(transparent,var(--gold),transparent);box-shadow:0 0 14px var(--gold);pointer-events:none}
+.compare .cmp-knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:#1b1406;
+  background:linear-gradient(180deg,#ffe29a,#e7b24a);box-shadow:0 0 24px rgba(243,201,105,.6);pointer-events:none}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-tag{position:absolute;top:12px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;pointer-events:none}
+.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
+
+/* ---------------------------------------------------------------------------
+   9c. FULL-BLEED LIGHTHOUSE BAND
+--------------------------------------------------------------------------- */
+.band{position:relative;z-index:1;height:78vh;min-height:460px;margin:110px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.band-bg{position:absolute;inset:-6%;background:url('assets/nitk-beach.jpg') center 40%/cover no-repeat;filter:blur(2px) saturate(115%);transform:translateY(var(--py,0px)) scale(1.08);will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(5,5,7,.38) 22%,rgba(5,5,7,.28) 60%,var(--ink) 100%),
+  radial-gradient(ellipse at center,transparent 30%,rgba(5,5,7,.7) 100%)}
+.band-txt{position:relative;z-index:2;padding:0 24px}
+
+/* ---------------------------------------------------------------------------
+   9d. LIGHT SWITCH CARD
+--------------------------------------------------------------------------- */
+.switch-stage{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:22px}
+.switch-stage img{position:absolute;max-width:calc(100% - 44px);max-height:calc(100% - 44px);object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.65));transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.switch-stage .bloom{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.55),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.switch-stage.flash .bloom{opacity:1}
+.toggle{position:relative;width:62px;height:32px;border-radius:999px;border:1px solid var(--glass-edge);background:rgba(255,255,255,.06);cursor:pointer;transition:background .3s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#bdb6a8;transition:transform .35s,background .35s,box-shadow .35s}
+.toggle[aria-pressed=true]{background:rgba(243,201,105,.25)}
+.toggle[aria-pressed=true]::after{transform:translateX(30px);background:var(--gold);box-shadow:0 0 16px var(--gold)}
+
+/* ---------------------------------------------------------------------------
+   9e. OTHER NITK DESIGNS SUBPAGE (Matches exact glass card visual language)
+--------------------------------------------------------------------------- */
+#otherDesignsPage{display:none;min-height:100vh;padding:128px 0 80px}
+#otherDesignsPage.active{display:block;animation:fade .35s ease}
+.filter-btn{
+  cursor:pointer;padding:.45rem .95rem;border-radius:999px;font-size:.8rem;letter-spacing:.05em;
+  background:rgba(255,255,255,.045);border:1px solid var(--glass-edge);color:var(--muted);transition:all .2s;
+}
+.filter-btn:hover,.filter-btn.on{
+  color:#1b1406;background:linear-gradient(180deg,#ffe29a,#e7b24a);border-color:rgba(255,236,170,.9);font-weight:600;
+}
+.design-card{display:flex;flex-direction:column;overflow:hidden;transition:transform .35s,border-color .35s}
+.design-card:hover{transform:translateY(-3px);border-color:rgba(243,201,105,.4)}
+.design-imgbox{position:relative;aspect-ratio:4/3;background:rgba(0,0,0,.38);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.design-imgbox img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.design-card:hover .design-imgbox img{transform:scale(1.04)}
+.design-tag{position:absolute;top:12px;left:12px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;background:rgba(5,5,7,.78);border:1px solid rgba(243,201,105,.38);color:var(--gold)}
+
+/* ---------------------------------------------------------------------------
+   10. TEAM
+--------------------------------------------------------------------------- */
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:'Cinzel',serif;font-weight:700;font-size:1.15rem;color:#1b1406;
+  background:linear-gradient(160deg,#ffe29a,#c98d2c);box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 24px rgba(243,201,105,.35);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none;filter:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------------------------------------------------------------------------
+   11. LAYOUT HELPERS (Offline Tailwind fallback)
+--------------------------------------------------------------------------- */
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.section{padding:120px 0 40px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.wrap-row{flex-wrap:wrap}
+.p-6{padding:1.5rem}.p-8{padding:2rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-10{margin-top:2.5rem}.mb-2{margin-bottom:.5rem}
+.h-eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.h-sec{font-family:'Cinzel',Georgia,serif;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.12;margin:.6rem 0 0;font-weight:700}
+.lead{font-size:1.02rem;line-height:1.75;color:var(--muted);max-width:760px}
+.span2{grid-column:span 2/span 2}
+.hidden-md{display:flex}
+.show-md{display:none}
+@media (max-width:1040px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:940px){.hidden-md{display:none}.show-md{display:inline-flex}.g2{grid-template-columns:1fr}.span2{grid-column:auto}}
+@media (max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<!-- Background gold particles + glowing viewport frame -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="viewport-border" aria-hidden="true"></div>
+
+<!-- ======================================================================
+     NAVBAR (Preserved pill + added 'Other NITK Designs' subpage link)
+====================================================================== -->
+<nav class="nav glass glass-strong" aria-label="Primary">
+  <div class="flex items-center justify-between" style="padding:8px 10px 8px 20px">
+    <a href="#hero" data-page="home" class="font-display text-gold" style="font-size:.95rem;text-decoration:none;white-space:nowrap">GC'26 · Souvenir</a>
+    <div class="hidden-md items-center gap-2">
+      <a class="navlink" href="#packaging" data-page="home">Packaging Design</a>
+      <a class="navlink" href="#acrylic" data-page="home">Acrylic Sheet Design</a>
+      <a class="navlink" href="#other-designs" data-page="designs">Other NITK Designs</a>
+      <a class="navlink" href="#about" data-page="home">About Us</a>
+      <a class="navlink" href="#team" data-page="home">Team &amp; Idea Factory</a>
+      <button class="btn-gold" data-open="reserveModal" style="margin-left:6px">Reserve Keepsake</button>
+    </div>
+    <button class="btn-ghost show-md" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" style="flex-direction:column;gap:4px;padding:0 14px 14px">
+    <a class="navlink" href="#packaging" data-page="home">Packaging Design</a>
+    <a class="navlink" href="#acrylic" data-page="home">Acrylic Sheet Design</a>
+    <a class="navlink" href="#other-designs" data-page="designs">Other NITK Designs</a>
+    <a class="navlink" href="#about" data-page="home">About Us</a>
+    <a class="navlink" href="#team" data-page="home">Team &amp; Idea Factory</a>
+    <button class="btn-gold" data-open="reserveModal" style="justify-content:center;margin-top:6px">Reserve Keepsake</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================================
+     HOME PAGE — EXACT ORIGINAL SHOWCASE UI
+====================================================================== -->
+<div id="homePage">
+
+<section id="hero" aria-label="Interactive unboxing">
+  <div class="hero-sticky">
+
+    <div class="hero-title" id="heroTitle">
+      <div class="h-eyebrow">NITK Global Convention '26 · Surathkal</div>
+      <h1 class="font-display" style="font-size:clamp(1.8rem,4.6vw,3.6rem);margin:.5rem 0 0;font-weight:700;text-shadow:0 0 30px rgba(243,201,105,.25)">
+        NITK GC'26 <span class="text-gold">ALUMNI</span> Souvenir
+      </h1>
+      <p class="text-muted" style="margin:.6rem auto 0;max-width:560px;font-size:.95rem">A piece of the Surathkal shoreline, made to travel home with every alumnus.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="floor-glow" id="floorGlow"></div>
+
+      <!-- The four packaging faces (turntable order: front → right → back → left) -->
+      <div class="layer face" data-angle="0"><img src="assets/pack-front.png" alt="Packaging front — Welcome Alumni" /></div>
+      <div class="layer face" data-angle="90"><img src="assets/pack-right.png" alt="Packaging right side" /></div>
+      <div class="layer face" data-angle="180"><img src="assets/pack-back.png" alt="Packaging back — NITK Global Convention '26" /></div>
+      <div class="layer face" data-angle="270"><img src="assets/pack-left.png" alt="Packaging left side" /></div>
+
+      <!-- Unboxing -->
+      <div class="layer" id="openLayer" style="opacity:0"><img src="assets/pack-open.png" alt="Packaging opened" /></div>
+      <div class="layer" id="openLitLayer" style="opacity:0"><img src="assets/pack-open-lit.png" alt="Packaging opened with the acrylic sheet glowing" /></div>
+
+      <!-- Final zoomed acrylic sheet (click → beach gallery) -->
+      <div class="layer" id="acrylicLayer" style="opacity:0;pointer-events:none" role="button" tabindex="0" aria-label="Open the NITK beach and lighthouse gallery">
+        <img src="assets/acrylic-warm.png" alt="Lit acrylic lighthouse sheet" />
+        <div class="click-hint glass">✦ Click the sheet: walk the NITK beach</div>
+      </div>
+    </div>
+
+    <!-- Glass callouts that appear at the final zoom stage -->
+    <div class="callout glass" id="c1"><h4>Optical-grade cast acrylic</h4><p>Crystal-clear sheet with polished edges, so light carries through the whole plaque evenly.</p></div>
+    <div class="callout glass" id="c2"><h4>CO₂ laser-etched line art</h4><p>Every wave, ray and figure is a vector toolpath, etched to catch and scatter the light.</p></div>
+    <div class="callout glass" id="c3"><h4>Edge-lit warm LED stand</h4><p>A sturdy, finished base lights the sheet from below and turns the etching into a glowing drawing.</p></div>
+    <div class="callout glass" id="c4"><h4>Surathkal, in light</h4><p>The lighthouse, the Arabian Sea sunset and batchmates on the shore. Click to see the real place.</p></div>
+
+    <div class="side-chip glass" id="sideChip">Front · Welcome Alumni</div>
+    <div class="scroll-cue" id="scrollCue">Scroll to unbox</div>
+
+    <div class="steps" aria-hidden="true">
+      <div class="step" data-step="0">Front<i></i></div>
+      <div class="step" data-step="1">Right<i></i></div>
+      <div class="step" data-step="2">Back<i></i></div>
+      <div class="step" data-step="3">Left<i></i></div>
+      <div class="step" data-step="4">Unbox<i></i></div>
+      <div class="step" data-step="5">Glow<i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · PACKAGING DESIGN -->
+<section id="packaging" class="section">
+  <div class="wrap">
+    <div class="reveal-group">
+      <div class="h-eyebrow reveal">01 · Packaging Design</div>
+      <h2 class="h-sec reveal">A ceremonial prism in <span class="text-gold">navy &amp; gold</span></h2>
+      <p class="lead mt-4 reveal">The box is part of the gift. Its triangular prism shape, deep navy finish and gold line-work feel like a convocation invitation. The front welcomes alumni home, the back carries the convention mark and the motto <em>"From the Shores of Arabian Sea to the World"</em>, and the two sides carry rolling golden waves signed <strong>NITK Surathkal</strong>.</p>
+    </div>
+
+    <div class="grid g4 mt-10 reveal-group">
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-front.png" alt="Front" /></div><figcaption class="cap" style="padding:0 20px 18px">Front · Welcome Alumni</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-right.png" alt="Right side" /></div><figcaption class="cap" style="padding:0 20px 18px">Right · Golden Waves</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-back.png" alt="Back" /></div><figcaption class="cap" style="padding:0 20px 18px">Back · GC'26 Compass</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-left.png" alt="Left side" /></div><figcaption class="cap" style="padding:0 20px 18px">Left · Golden Waves</figcaption></figure>
+    </div>
+
+    <div class="grid g3 mt-6 reveal-group">
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-back-3q.png" alt="Packaging three-quarter view" /></div><figcaption class="cap" style="padding:0 20px 18px">The prism standing upright</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/pack-open.png" alt="Opened packaging" /></div><figcaption class="cap" style="padding:0 20px 18px">Opened · plaque held upright</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/design-dieline.png" alt="Front panel artwork with folding tabs" /></div><figcaption class="cap" style="padding:0 20px 18px">Front panel artwork &amp; folds</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · ACRYLIC SHEET DESIGN -->
+<section id="acrylic" class="section">
+  <div class="wrap">
+    <div class="reveal-group">
+      <div class="h-eyebrow reveal">02 · Acrylic Sheet Design</div>
+      <h2 class="h-sec reveal">The lighthouse, <span class="text-gold">drawn in light</span></h2>
+      <p class="lead mt-4 reveal">A laser-etched acrylic plaque on an edge-lit stand. Switched off, it is a clear sheet with fine engraved lines. Switched on, the lighthouse beams, the Arabian Sea sunset and the batchmates on the shore come alive in warm light, signed <strong>NITK Surathkal Alumni</strong>.</p>
+    </div>
+
+    <div class="grid g3 mt-10 reveal-group">
+      <figure class="glass reveal span2" style="margin:0"><div class="frame wide"><img src="assets/acrylic-lit.png" alt="Lit acrylic sheet" /></div><figcaption class="cap" style="padding:0 20px 18px">Illuminated · cool light</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/acrylic-warm.png" alt="Acrylic sheet in warm light" /></div><figcaption class="cap" style="padding:0 20px 18px">Illuminated · warm light</figcaption></figure>
+      <figure class="glass reveal" style="margin:0"><div class="frame"><img src="assets/design-lineart.jpg" alt="Lighthouse line-art master design" /></div><figcaption class="cap" style="padding:0 20px 18px">Master line art (vector source)</figcaption></figure>
+
+      <!-- Light switch: tap to turn the plaque on/off -->
+      <figure class="glass reveal" style="margin:0">
+        <div class="switch-stage" id="switchStage">
+          <div class="bloom"></div>
+          <img id="swOff" src="assets/pack-open.png" alt="Plaque switched off" />
+          <img id="swOn"  src="assets/pack-open-lit.png" alt="Plaque switched on" style="opacity:0;transform:scale(.96)" />
+        </div>
+        <figcaption class="flex items-center justify-between" style="padding:0 20px 18px">
+          <span class="cap" id="swLabel">Light off · tap to switch on</span>
+          <button class="toggle" id="lightToggle" aria-pressed="false" aria-label="Toggle the plaque light"></button>
+        </figcaption>
+      </figure>
+
+      <div class="glass reveal p-6" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="h-eyebrow">Built to last</div>
+        <ul class="text-muted" style="padding-left:1.1rem;line-height:1.8;font-size:.92rem;margin:.8rem 0 0">
+          <li><strong style="color:var(--text)">High-quality acrylic:</strong> optical clarity, polished edges, no haze.</li>
+          <li><strong style="color:var(--text)">Premium light stand:</strong> solid base, even edge lighting, warm glow.</li>
+          <li><strong style="color:var(--text)">Precise etching:</strong> calibrated depth so fine lines stay crisp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LONG-TERM VISION: DESIGNS FOR THE WIDER NITK COMMUNITY -->
+    <div class="glass p-6 mt-6 reveal-group" id="refinements">
+      <div class="flex items-center justify-between wrap-row gap-3 reveal">
+        <div>
+          <div class="h-eyebrow">Our long-term vision</div>
+          <h3 class="font-display" style="font-size:1.3rem;margin:.4rem 0 0">A keepsake for every NITK story</h3>
+        </div>
+        <span class="cap">Beyond GC'26 · For the NITK community</span>
+      </div>
+      <ul class="grid g3 mt-4 reveal" style="list-style:none;padding:0;margin-bottom:0">
+        <li class="glass p-6" style="border-radius:16px"><strong class="text-gold">NITK events &amp; celebrations</strong><p class="text-muted" style="font-size:.86rem;margin:.4rem 0 0">Create memorable designs for campus festivals, technical and cultural events, convocations, reunions, and other NITK celebrations.</p></li>
+        <li class="glass p-6" style="border-radius:16px"><strong class="text-gold">Student life &amp; communities</strong><p class="text-muted" style="font-size:.86rem;margin:.4rem 0 0">Celebrate hostel memories, clubs, departments, societies, friendships, campus traditions, and the everyday moments that make NITK feel like home.</p></li>
+        <li class="glass p-6" style="border-radius:16px"><strong class="text-gold">For every NITKian</strong><p class="text-muted" style="font-size:.86rem;margin:.4rem 0 0">Build a collection for students, faculty, staff, and alumni, with ready-made designs and the option to request personalised creations for individuals or groups.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-BLEED BAND -->
+<section class="band" aria-label="Surathkal lighthouse at golden hour">
+  <div class="band-bg" id="bandBg"></div>
+  <div class="band-txt reveal-group">
+    <div class="h-eyebrow reveal">Surathkal · Arabian Sea</div>
+    <p class="font-display reveal" style="font-size:clamp(1.7rem,4.2vw,3.4rem);line-height:1.2;margin:.8rem auto 0;max-width:900px;text-shadow:0 4px 30px rgba(0,0,0,.6)">
+      Switch it on anywhere in the world,<br/><span class="text-gold">and you're back on the NITK beach.</span>
+    </p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="section">
+  <div class="wrap">
+    <div class="grid g2 items-center reveal-group" style="gap:34px">
+      <div>
+        <div class="h-eyebrow reveal">The Story</div>
+        <h2 class="h-sec reveal">Why the Surathkal Lighthouse &amp; <span class="text-gold">the NITK Beach</span></h2>
+        <p class="lead mt-4 reveal">NITK Surathkal is one of the very few campuses in India with its own private beach on the Arabian Sea, with the Surathkal lighthouse standing just beyond it. Ask any alumnus where their best memories live and the answer is almost always the same: <strong style="color:var(--text)">the beach</strong>.</p>
+        <p class="lead mt-3 reveal">Evening walks after classes, sunsets with batchmates, late-night conversations on the rocks, and the lighthouse beam sweeping over it all. We did not want a generic memento. We wanted the one view every alumnus carries in their head, made into something they can switch on at home, anywhere in the world.</p>
+        <div class="flex gap-3 mt-6 reveal wrap-row">
+          <button class="btn-gold" data-open="beachModal">See the NITK beach</button>
+          <button class="btn-ghost" data-open="reserveModal">Reserve a keepsake</button>
+          <button class="btn-ghost" data-page="designs">Other NITK Designs →</button>
+        </div>
+      </div>
+
+      <!-- Etching vs reality slider -->
+      <div class="glass reveal" style="padding:14px">
+        <div class="compare" id="compare">
+          <img src="assets/nitk-beach.jpg" alt="The real Surathkal lighthouse at golden hour" />
+          <div class="cmp-top"><img src="assets/acrylic-warm.png" alt="The etched acrylic lighthouse" /></div>
+          <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+          <span class="cmp-tag l glass">Etched</span><span class="cmp-tag r glass">Real</span>
+          <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the etched plaque with the real lighthouse" />
+        </div>
+        <p class="cap" style="margin:12px 6px 4px">Drag ⇆ · From the real shore to the etched sheet</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCORDION -->
+<section id="details" class="section">
+  <div class="wrap">
+    <div class="reveal-group">
+      <div class="h-eyebrow reveal">Behind the Design</div>
+      <h2 class="h-sec reveal">How it was <span class="text-gold">thought through &amp; made</span></h2>
+    </div>
+
+    <div class="mt-10 reveal-group" style="display:flex;flex-direction:column;gap:14px">
+      <div class="glass acc-item reveal">
+        <button class="acc-btn" aria-expanded="false">
+          <span><span class="cap">Drop-down 01</span><br/><span class="font-display" style="font-size:1.15rem">Why this packaging &amp; lighthouse</span></span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <ul>
+            <li><strong>Ceremonial:</strong> navy and gold, ornate frames, convocation feel.</li>
+            <li><strong>Geometry:</strong> the prism stands tall and holds the plaque upright.</li>
+            <li><strong>Secure interior:</strong> the black lining protects the acrylic, and the base tray locks the stand and parts in place.</li>
+            <li><strong>Story order:</strong> Welcome → waves → "to the World" → open → light on.</li>
+            <li><strong>Lighthouse:</strong> NITK's coastal landmark and a symbol of guidance.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="glass acc-item reveal">
+        <button class="acc-btn" aria-expanded="false">
+          <span><span class="cap">Drop-down 02</span><br/><span class="font-display" style="font-size:1.15rem">Design tools &amp; workflow</span></span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <ul>
+            <li><strong>Research:</strong> alumni kept naming the beach and the lighthouse.</li>
+            <li><strong>Generative AI:</strong> fast concept exploration for both the packaging and the line art.</li>
+            <li><strong>SVG vector files:</strong> clean, single-stroke paths ready for the laser.</li>
+            <li><strong>Panel layout:</strong> artwork aligned to folds and tabs.</li>
+            <li><strong>Iterate:</strong> scale mock-ups → test engraves → final build.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="glass acc-item reveal">
+        <button class="acc-btn" aria-expanded="false">
+          <span><span class="cap">Drop-down 03</span><br/><span class="font-display" style="font-size:1.15rem">Laser etching process &amp; materials</span></span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <ul>
+            <li><strong>Optical-grade cast acrylic:</strong> clear sheet, crisp frosted engrave.</li>
+            <li><strong>CO₂ laser machine:</strong> etches the art and cuts the outline.</li>
+            <li><strong>Vector toolpaths:</strong> separate engrave and cut layers from the SVG.</li>
+            <li><strong>Calibration:</strong> focus, power and speed tuned on test pieces.</li>
+            <li><strong>Edge-lit LED stand:</strong> light glows only where the sheet is etched.</li>
+          </ul>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · ABOUT US -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="glass p-8 reveal-group">
+      <div class="h-eyebrow reveal">03 · About Us</div>
+      <h2 class="h-sec reveal">A Design Thinking team, <span class="text-gold">building nostalgia</span></h2>
+      <p class="lead mt-4 reveal">We are a team of nine students who took on the Design Thinking challenge of creating a souvenir for <strong style="color:var(--text)">NITK Global Convention '26</strong> and for everyone attached to <strong style="color:var(--text)">NITK Surathkal</strong>—students, clubs, hostels, faculty, and alumni worldwide. Our brief to ourselves was simple: design something an NITKian recognises instantly, feels something about, and wants to carry home.</p>
+      <div class="grid g4 mt-6 reveal">
+        <div class="glass p-6"><div class="font-display text-gold" style="font-size:1.6rem">Empathise</div><p class="text-muted" style="font-size:.85rem;margin:.3rem 0 0">What do alumni miss most? The beach.</p></div>
+        <div class="glass p-6"><div class="font-display text-gold" style="font-size:1.6rem">Define</div><p class="text-muted" style="font-size:.85rem;margin:.3rem 0 0">A keepsake that brings Surathkal home.</p></div>
+        <div class="glass p-6"><div class="font-display text-gold" style="font-size:1.6rem">Ideate</div><p class="text-muted" style="font-size:.85rem;margin:.3rem 0 0">GenAI concepts → vector line art.</p></div>
+        <div class="glass p-6"><div class="font-display text-gold" style="font-size:1.6rem">Prototype</div><p class="text-muted" style="font-size:.85rem;margin:.3rem 0 0">Laser-etched at Idea Factory, tested, refined.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · IDEA FACTORY + TEAM -->
+<section id="team" class="section" style="padding-bottom:120px">
+  <div class="wrap">
+    <div class="grid g2 reveal-group" style="gap:22px">
+      <div class="glass p-8 reveal">
+        <div class="h-eyebrow">04 · Idea Factory, NITK</div>
+        <h2 class="h-sec">Made at <span class="text-gold">Idea Factory</span></h2>
+        <p class="lead mt-4">The entire acrylic sheet was designed for and fabricated at <strong style="color:var(--text)">Idea Factory, NITK Surathkal</strong>, from the first test engrave to the final glowing plaque.</p>
+      </div>
+      <div class="glass p-8 reveal">
+        <ul class="text-muted" style="padding-left:1.1rem;line-height:1.85;font-size:.95rem;margin:0">
+          <li><strong style="color:var(--text)">Inspiration:</strong> seeing what the machines and other student projects could do shaped several of our ideas, including the edge-lit plaque itself.</li>
+          <li><strong style="color:var(--text)">Guidance from our teachers:</strong> they challenged our concepts and helped us turn a nostalgic idea into a buildable product.</li>
+          <li><strong style="color:var(--text)">Hands-on training from lab invigilators:</strong> they taught us how to prepare files, set up and calibrate the laser, run test pieces, and fabricate safely and precisely.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal-group mt-10">
+      <div class="h-eyebrow reveal">The Team</div>
+      <h3 class="h-sec reveal" style="font-size:clamp(1.6rem,3vw,2.4rem)">Nine makers, <span class="text-gold">one shoreline</span></h3>
+    </div>
+
+    <figure class="glass reveal mt-6" data-optional style="margin-left:0;margin-right:0;padding:12px">
+      <img src="assets/team-photo.jpg" alt="Our team at Idea Factory, NITK" style="width:100%;max-height:520px;object-fit:cover;border-radius:14px;display:block" />
+      <figcaption class="cap" style="margin:10px 6px 2px">The team at Idea Factory, NITK Surathkal</figcaption>
+    </figure>
+
+    <div class="grid g3 mt-6 reveal-group" id="teamGrid"></div>
+  </div>
+</section>
+
+</div><!-- /#homePage -->
+
+<!-- ======================================================================
+     SUBPAGE — OTHER NITK DESIGNS (All 18 Designs + Custom Design Studio)
+====================================================================== -->
+<section id="otherDesignsPage" aria-label="Other NITK Designs">
+  <div class="wrap">
+    <div class="flex items-center justify-between wrap-row gap-4">
+      <div>
+        <div class="h-eyebrow">Campus &amp; Alumni Collection</div>
+        <h2 class="h-sec">Other <span class="text-gold">NITK Designs</span></h2>
+        <p class="lead mt-3">For every NITK student, hostel, club, faculty member, and alumnus. Browse our full collection of laser-etched keepsakes and request an order, or submit your own custom design idea.</p>
+      </div>
+      <div class="flex gap-3 wrap-row">
+        <button class="btn-gold" data-open="customModal">✦ Request Custom Design</button>
+        <button class="btn-ghost" data-page="home">← Back to GC'26 Showcase</button>
+      </div>
+    </div>
+
+    <!-- Custom Design Banner -->
+    <div class="glass p-6 mt-6">
+      <div class="flex items-center justify-between wrap-row gap-4">
+        <div style="max-width:720px">
+          <div class="h-eyebrow">Custom Design Facility · Idea Factory, NITK</div>
+          <h3 class="font-display" style="font-size:1.3rem;margin:.35rem 0 0">Have a hostel, club, batch, or personal keepsake in mind?</h3>
+          <p class="text-muted" style="font-size:.9rem;margin:.4rem 0 0;line-height:1.65">Share your idea, club crest, motto, or campus landmark. Our team converts it into vector line art and laser-etches it onto optical-grade cast acrylic with an edge-lit stand.</p>
+        </div>
+        <button class="btn-gold" data-open="customModal">Request Custom Design →</button>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="flex gap-2 wrap-row mt-6" id="designFilters"></div>
+
+    <!-- Catalogue Grid -->
+    <div class="grid g3 mt-6" id="otherDesignsGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap" style="padding:30px 0 50px;text-align:center">
+  <p class="font-display text-gold" style="margin:0">From the Shores of Arabian Sea to the World</p>
+  <p class="text-muted" style="font-size:.8rem;margin:.5rem 0 0">NITK GC'26 ALUMNI Souvenir · Design Thinking course project · Fabricated at Idea Factory, NITK Surathkal</p>
+</footer>
+
+<!-- ======================================================================
+     MODAL — NITK Beach & Lighthouse Gallery
+====================================================================== -->
+<div class="modal" id="beachModal" role="dialog" aria-modal="true" aria-labelledby="beachTitle">
+  <div class="modal-card glass glass-strong" style="padding:26px;position:relative">
+    <button class="close-x" data-close aria-label="Close">✕</button>
+    <div class="h-eyebrow">The real place</div>
+    <h3 id="beachTitle" class="font-display" style="font-size:clamp(1.4rem,3vw,2rem);margin:.4rem 0 1rem">NITK Private Beach &amp; Surathkal Lighthouse</h3>
+    <div class="grid g3" style="gap:20px">
+      <div class="span2">
+        <div class="gal-main" id="galMain"></div>
+        <p class="cap" id="galCap" style="margin:10px 2px 0"></p>
+        <div class="flex gap-2 mt-3 wrap-row" id="galThumbs"></div>
+      </div>
+      <div style="font-size:.92rem;line-height:1.75" class="text-muted">
+        <p style="margin-top:0">For generations of NITKians, the walk from the hostels down to the beach was where college really happened. There were sunsets over the Arabian Sea, cricket on the sand, birthdays, long talks on the rocks, and the lighthouse turning above it all.</p>
+        <p>The etched scene on our plaque is this exact view: the lighthouse on the rocks, the sun dropping into the sea, and batchmates on the shore with a compass between them, pointing to wherever life took them next.</p>
+        <p class="text-gold" style="margin-bottom:0">Switch it on anywhere in the world, and you're back on the NITK beach.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     MODAL — Keepsake Reservation & Order (Alumni + NITK Campus)
+====================================================================== -->
+<div class="modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="modal-card glass glass-strong" style="width:min(640px,100%);padding:28px;position:relative">
+    <button class="close-x" data-close aria-label="Close">✕</button>
+    <div class="h-eyebrow">NITK Surathkal · GC'26 &amp; Campus Orders</div>
+    <h3 id="resTitle" class="font-display" style="font-size:1.6rem;margin:.4rem 0 .3rem">Keepsake Order &amp; Reservation</h3>
+    <p class="text-muted" style="font-size:.8rem;margin:0 0 18px">Demo flow for presentation only. No data leaves this page.</p>
+
+    <div class="flex gap-2 mb-2" id="resSteps" style="margin-bottom:18px">
+      <span class="cap" data-s="1">① Details</span><span class="cap">·</span>
+      <span class="cap" data-s="2">② Collection</span><span class="cap">·</span>
+      <span class="cap" data-s="3">③ Pass</span>
+    </div>
+
+    <form id="resForm" novalidate>
+      <!-- Step 1 -->
+      <div data-panel="1">
+        <label class="cap" for="rDesign">Design Selection</label>
+        <select class="field mt-2" id="rDesign"></select>
+
+        <div class="mt-3">
+          <label class="cap" for="rName">Full name</label>
+          <input class="field mt-2" id="rName" autocomplete="off" placeholder="e.g. Ananya Rao" />
+          <div class="err" id="eName"></div>
+        </div>
+        <div class="grid g2 mt-3" style="gap:14px">
+          <div>
+            <label class="cap" for="rBatch">Graduation batch / Campus status</label>
+            <select class="field mt-2" id="rBatch"></select>
+            <div class="err" id="eBatch"></div>
+          </div>
+          <div>
+            <label class="cap" for="rBranch">Branch</label>
+            <select class="field mt-2" id="rBranch"></select>
+            <div class="err" id="eBranch"></div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mt-4 wrap-row gap-2">
+          <button type="button" class="btn-ghost" id="toCustomFromRes" style="font-size:.8rem">Need a custom design?</button>
+          <button type="button" class="btn-gold" id="toStep2">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div data-panel="2" style="display:none">
+        <div class="cap mb-2">Collection preference</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="opt"><input type="radio" name="pref" value="Collect at GC'26 welcome desk" /><span><strong>Collect at the GC'26 welcome desk</strong><br/><span class="text-muted" style="font-size:.84rem">Pick it up during the convention on campus.</span></span></label>
+          <label class="opt"><input type="radio" name="pref" value="Ceremonial handover at alumni dinner" /><span><strong>Ceremonial handover</strong><br/><span class="text-muted" style="font-size:.84rem">Receive it with your batch at the alumni gathering.</span></span></label>
+          <label class="opt"><input type="radio" name="pref" value="Hold at NITKSAA office" /><span><strong>Hold at the Alumni Association office</strong><br/><span class="text-muted" style="font-size:.84rem">Collect it on your next campus visit.</span></span></label>
+          <label class="opt"><input type="radio" name="pref" value="Campus pickup at Idea Factory, NITK" /><span><strong>On-campus pickup (Students / Faculty)</strong><br/><span class="text-muted" style="font-size:.84rem">Collect directly from our team at Idea Factory, NITK.</span></span></label>
+        </div>
+        <div class="err" id="ePref"></div>
+        <div class="flex justify-between mt-4"><button type="button" class="btn-ghost" id="back1">← Back</button><button type="submit" class="btn-gold">Generate pass ✦</button></div>
+      </div>
+
+      <!-- Step 3: confirmation pass -->
+      <div data-panel="3" style="display:none">
+        <div class="pass">
+          <div class="flex justify-between items-center" style="padding:18px 20px">
+            <div><div class="cap text-gold">Keepsake Pass</div><div class="font-display" id="pDesign" style="font-size:1.1rem">NITK GC'26 ALUMNI Souvenir</div></div>
+            <div class="font-display text-gold" id="pId" style="font-size:.95rem"></div>
+          </div>
+          <div class="pass-tear"></div>
+          <div class="grid g2" style="padding:18px 20px;gap:12px;grid-template-columns:1fr auto">
+            <div style="font-size:.9rem;line-height:1.9">
+              <div><span class="cap">Name</span><br/><strong id="pName"></strong></div>
+              <div><span class="cap">Batch · Branch</span><br/><strong id="pBB"></strong></div>
+              <div><span class="cap">Collection</span><br/><strong id="pPref"></strong></div>
+            </div>
+            <canvas id="pCode" width="112" height="112" style="border-radius:10px;background:#f6ecd2" aria-label="Decorative pass code"></canvas>
+          </div>
+          <div class="pass-tear"></div>
+          <p class="text-muted" style="font-size:.76rem;margin:0;padding:12px 20px">From the Shores of Arabian Sea to the World · Demo pass, not a real reservation</p>
+        </div>
+        <div class="flex justify-between mt-4"><button type="button" class="btn-ghost" id="resNew">New reservation</button><button type="button" class="btn-gold" data-close>Done</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================
+     MODAL — Custom Design Request (Campus & Alumni)
+====================================================================== -->
+<div class="modal" id="customModal" role="dialog" aria-modal="true" aria-labelledby="custTitle">
+  <div class="modal-card glass glass-strong" style="width:min(660px,100%);padding:28px;position:relative">
+    <button class="close-x" data-close aria-label="Close">✕</button>
+    <div class="h-eyebrow">NITK Custom Etching Studio</div>
+    <h3 id="custTitle" class="font-display" style="font-size:1.55rem;margin:.4rem 0 .3rem">Request a Custom Design</h3>
+    <p class="text-muted" style="font-size:.8rem;margin:0 0 18px">Open to NITK students, clubs, hostels, fests, faculty &amp; alumni. Demo flow — no data leaves this page.</p>
+
+    <form id="customForm" novalidate>
+      <div id="customFields">
+        <div class="grid g2" style="gap:14px">
+          <div>
+            <label class="cap" for="cName">Your Name</label>
+            <input class="field mt-2" id="cName" autocomplete="off" placeholder="e.g. Karthik Shetty" />
+            <div class="err" id="ecName"></div>
+          </div>
+          <div>
+            <label class="cap" for="cAffil">Batch / Roll No. / Club</label>
+            <input class="field mt-2" id="cAffil" autocomplete="off" placeholder="e.g. 2027 CSE / Incident / Alumni '11" />
+            <div class="err" id="ecAffil"></div>
+          </div>
+        </div>
+        <div class="grid g2 mt-3" style="gap:14px">
+          <div>
+            <label class="cap" for="cTheme">Category</label>
+            <select class="field mt-2" id="cTheme">
+              <option>Campus Landmark / Architecture</option>
+              <option>Club / Society Emblem</option>
+              <option>Hostel / Batch Farewell</option>
+              <option>Personalised Gift / Portrait</option>
+              <option>Event / Fest Memento</option>
+            </select>
+          </div>
+          <div>
+            <label class="cap" for="cGlow">Preferred LED Glow</label>
+            <select class="field mt-2" id="cGlow">
+              <option>Warm Golden Light</option>
+              <option>Cool White Light</option>
+              <option>Multi-colour LED Base</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label class="cap" for="cEtch">Custom Text / Name / Motto (Optional)</label>
+          <input class="field mt-2" id="cEtch" autocomplete="off" placeholder="e.g. NITK Mech '26 · Forever Surathkal" />
+        </div>
+        <div class="mt-3">
+          <label class="cap" for="cIdea">Describe Your Custom Design</label>
+          <textarea class="field mt-2" id="cIdea" placeholder="Describe the artwork, symbols, landmarks, or layout you want etched..."></textarea>
+          <div class="err" id="ecIdea"></div>
+        </div>
+        <div class="mt-3">
+          <label class="cap" for="cRef">Reference Sketch / Image (Optional — previewed locally)</label>
+          <input class="field mt-2" id="cRef" type="file" accept="image/*" style="padding:.55rem .8rem" />
+          <div id="cRefWrap" style="display:none;margin-top:8px"><img id="cRefImg" alt="Reference preview" style="max-height:110px;border-radius:10px;border:1px solid var(--glass-edge)" /></div>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button type="button" class="btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn-gold">Generate Custom Brief ✦</button>
+        </div>
+      </div>
+
+      <div id="customDone" style="display:none">
+        <div class="pass">
+          <div class="flex justify-between items-center" style="padding:18px 20px">
+            <div><div class="cap text-gold">Custom Design Brief</div><div class="font-display" style="font-size:1.1rem">Idea Factory Custom Studio</div></div>
+            <div class="font-display text-gold" id="ctId" style="font-size:.95rem"></div>
+          </div>
+          <div class="pass-tear"></div>
+          <div class="grid g2" style="padding:18px 20px;gap:12px;grid-template-columns:1fr auto">
+            <div style="font-size:.88rem;line-height:1.85">
+              <div><span class="cap">Requester</span><br/><strong id="ctName"></strong></div>
+              <div><span class="cap">Category · Glow</span><br/><strong id="ctMeta"></strong></div>
+              <div><span class="cap">Brief</span><br/><span class="text-muted" id="ctBrief"></span></div>
+            </div>
+            <canvas id="ctCode" width="112" height="112" style="border-radius:10px;background:#f6ecd2" aria-label="Decorative request code"></canvas>
+          </div>
+          <div class="pass-tear"></div>
+          <p class="text-muted" style="font-size:.76rem;margin:0;padding:12px 20px">Vector proof will be shared prior to laser etching · Demo pass</p>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button type="button" class="btn-ghost" id="customNew">New request</button>
+          <button type="button" class="btn-gold" data-close>Done</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================
+     MODAL — Design Lightbox Preview (Other NITK Designs)
+====================================================================== -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="modal-card glass glass-strong" style="width:min(820px,100%);padding:26px;position:relative">
+    <button class="close-x" data-close aria-label="Close">✕</button>
+    <div class="h-eyebrow" id="pvCat">NITK Design</div>
+    <h3 id="pvTitle" class="font-display" style="font-size:1.5rem;margin:.35rem 0 1rem">Design Preview</h3>
+    <div class="gal-main" style="aspect-ratio:16/11;background:#050507"><img id="pvImg" src="" alt="" style="object-fit:contain" /></div>
+    <p id="pvDesc" class="text-muted mt-4" style="font-size:.92rem;line-height:1.65"></p>
+    <div class="flex justify-between items-center mt-4 wrap-row gap-3">
+      <button class="btn-ghost" data-close>Close</button>
+      <div class="flex gap-2 wrap-row">
+        <button class="btn-ghost" id="pvCustom">Customise Similar</button>
+        <button class="btn-gold" id="pvOrder">Request Order ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ✏️ EDITABLE CONTENT
+============================================================================ */
+
+const TEAM = [
+  { name: 'Sumuk Atul Ankolekar' },
+  { name: 'Vinayak Sahoo' },
+  { name: 'Peeyush Verma' },
+  { name: 'Sam Augustine Mathew' },
+  { name: 'Samyak Vinay' },
+  { name: 'Soumik Debnath' },
+  { name: 'Vivek Rajesh Todkari' },
+  { name: 'Preetam Anand Lamani' },
+  { name: 'Pruthviraj Prashant Patil' },
+];
+
+const BEACH_PHOTOS = [
+  { src: 'assets/nitk-beach.jpg',   caption: 'Golden hour at the Surathkal lighthouse' },
+  { src: 'assets/nitk-beach-2.jpg', caption: 'The lighthouse, the rocks and the beach from above' },
+  { src: 'assets/nitk-beach-3.jpg', caption: 'The rocks below the lighthouse' },
+  { src: 'assets/nitk-beach-4.jpg', caption: 'The lighthouse from the sand' },
+];
+
+const BRANCHES = ['Chemical Engineering','Civil Engineering','Computer Science & Engineering','Electrical & Electronics Engineering',
+  'Electronics & Communication Engineering','Information Technology','Mechanical Engineering','Metallurgical & Materials Engineering',
+  'Mining Engineering','Artificial Intelligence','MBA','MCA','M.Tech / M.Sc / PhD','Faculty / Staff','Other'];
+
+/** Other NITK Designs (all 18 files from "Design Photos for Website.zip") */
+const OTHER_DESIGNS = [
+  { id:'d1',  title:'NITK Emblem Edition I',       cat:'Alumni and Events',  src:'assets/other-designs/Code_Generated_Image.png',                    desc:'Precision geometric artwork ready for edge-lit cast acrylic etching.' },
+  { id:'d2',  title:'NITK Emblem Edition II',      cat:'Alumni and Events',  src:'assets/other-designs/Code_Generated_Image (2).png',                desc:'Balanced symmetrical line-art crafted for crisp warm-LED glow.' },
+  { id:'d3',  title:'NITK Emblem Edition III',     cat:'Student life and Clubs',  src:'assets/other-designs/Code_Generated_Image (3).png',                desc:'Minimalist commemorative emblem tailored for student desks and hostels.' },
+  { id:'d4',  title:'NITK Emblem Edition IV',      cat:'Alumni and Events',  src:'assets/other-designs/Code_Generated_Image (5).png',                desc:'Clean vector strokes tuned for CO₂ laser engraving at Idea Factory.' },
+  { id:'d5',  title:'Surathkal Campus Vista',      cat:'Campus and Coastal',src:'assets/other-designs/WhatsApp Image 2026-11-03 at 14.19.33.jpeg',  desc:'Panoramic NITK Surathkal landmark composition for alumni and students.' },
+  { id:'d6',  title:'Coastal Horizon Plaque I',    cat:'Campus and Coastal',src:'assets/other-designs/WhatsApp Image 2026-11-03 at 15.41.58.jpeg',  desc:'Widescreen silhouette crafted for horizontal edge-lit wooden LED bases.' },
+  { id:'d7',  title:'Coastal Horizon Plaque II',   cat:'Campus and Coastal',src:'assets/other-designs/WhatsApp Image 2026-11-03 at 15.43.07.jpeg',  desc:'Layered shoreline glow designed to travel home with every NITKian.' },
+  { id:'d8',  title:'NITK Showcase Series I',      cat:'Student life and Clubs', src:'assets/other-designs/WhatsApp Image 2026-11-03 at 19.56.30.jpeg',  desc:'Signature NITK keepsake suited for clubs, hostels, and graduation gifts.' },
+  { id:'d9',  title:'NITK Showcase Series II',     cat:'Student life and Clubs', src:'assets/other-designs/WhatsApp Image 2026-11-03 at 19.56.30 (2).jpeg',desc:'Refined acrylic display artwork with optional batch or name etching.' },
+  { id:'d10', title:'NITK Showcase Series III',    cat:'Alumni and Events', src:'assets/other-designs/WhatsApp Image 2026-11-03 at 19.56.30 (4).jpeg',desc:'Detailed commemorative illustration optimised for even edge illumination.' },
+  { id:'d11', title:'NITK Showcase Series IV',     cat:'Alumni and Events', src:'assets/other-designs/WhatsApp Image 2026-11-03 at 19.56.30 (5).jpeg',desc:'High-contrast line composition made for glowing tabletop presentation.' },
+  { id:'d12', title:'Surathkal Collector Frame A', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56.jpeg',  desc:'Collector series plaque crafted at Idea Factory, NITK Surathkal.' },
+  { id:'d13', title:'Surathkal Collector Frame B', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56 (1).jpeg',desc:'Fine-line nostalgic artwork ideal for batch reunions and farewells.' },
+  { id:'d14', title:'Surathkal Collector Frame C', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56 (4).jpeg',desc:'Celebrates NITK campus spirit in crisp frosted laser etching.' },
+  { id:'d15', title:'Surathkal Collector Frame D', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56 (5).jpeg',desc:'Architectural framing paired with radiant warm edge illumination.' },
+  { id:'d16', title:'Surathkal Collector Frame E', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56 (7).jpeg',desc:'Ideal memento for department events, technical societies, and alumni.' },
+  { id:'d17', title:'Surathkal Collector Frame F', cat:'Alumni and Events',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.11.56 (8).jpeg',desc:'Precision-calibrated depth engraving on optical-grade cast acrylic.' },
+  { id:'d18', title:'NITK Widescreen Banner',      cat:'Campus and Coastal',src:'assets/other-designs/WhatsApp Image 2026-11-09 at 11.38.06.jpeg',  desc:'Sleek panoramic NITK plaque built for desks, labs, and alumni offices.' },
+];
+
+/* ============================================================================
+   1. IMAGE FALLBACKS
+============================================================================ */
+function attachFallback(img){
+  const fail = () => {
+    if (img.dataset.failed) return; img.dataset.failed = '1';
+    const opt = img.closest('[data-optional]');
+    if (opt) { opt.remove(); return; }
+    const ph = document.createElement('div');
+    ph.className = 'img-missing';
+    ph.textContent = 'Add ' + img.getAttribute('src');
+    img.replaceWith(ph);
+  };
+  if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fail();
+  else img.addEventListener('error', fail, { once: true });
+}
+document.querySelectorAll('img').forEach(attachFallback);
+
+/* ============================================================================
+   2. PARTICLE BACKGROUND — Glowing Gold Particles (Exact physics preserved)
+============================================================================ */
+(function particles(){
+  const cv = document.getElementById('particles');
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, DPR, pts = [], sprite;
+  const mouse = { x: -9999, y: -9999 };
+  const RADIUS = 170, FORCE = 2.6, SPRING = 0.03, FRICTION = 0.87;
+
+  function makeSprite(){
+    const s = 24 * DPR; sprite = document.createElement('canvas'); sprite.width = sprite.height = s;
+    const g = sprite.getContext('2d'), r = s / 2;
+    const grad = g.createRadialGradient(r, r, 0, r, r, r);
+    grad.addColorStop(0,    'rgba(255,246,214,1)');
+    grad.addColorStop(0.20, 'rgba(243,201,105,.95)');
+    grad.addColorStop(0.48, 'rgba(196,145,44,.28)');
+    grad.addColorStop(1,    'rgba(196,145,44,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, s, s);
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    makeSprite();
+    const n = Math.min(900, Math.round(W * H / 2000));
+    pts = Array.from({ length: n }, () => {
+      const x = Math.random() * W, y = Math.random() * H;
+      return { hx: x, hy: y, x, y, vx: 0, vy: 0, s: 4 + Math.random() * 7,
+               ph: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 0.8, a: 0.45 + Math.random() * 0.55 };
+    });
+  }
+
+  let t = 0;
+  function tick(){
+    t += 0.008;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts){
+      const hx = p.hx + Math.sin(t * p.sp + p.ph) * 10;
+      const hy = p.hy + Math.cos(t * p.sp * 0.8 + p.ph) * 8;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < RADIUS * RADIUS){
+        const d = Math.sqrt(d2) || 1, f = (1 - d / RADIUS) * FORCE;
+        p.vx += (dx / d) * f; p.vy += (dy / d) * f;
+      }
+      p.vx += (hx - p.x) * SPRING; p.vy += (hy - p.y) * SPRING;
+      p.vx *= FRICTION; p.vy *= FRICTION;
+      p.x += p.vx; p.y += p.vy;
+      const tw = 0.65 + 0.35 * Math.sin(t * 3 * p.sp + p.ph);
+      ctx.globalAlpha = p.a * tw;
+      ctx.drawImage(sprite, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(tick);
+  }
+
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) mouse.x = mouse.y = -9999; });
+  addEventListener('touchmove', e => { const p = e.touches[0]; mouse.x = p.clientX; mouse.y = p.clientY; }, { passive: true });
+  addEventListener('touchend', () => { mouse.x = mouse.y = -9999; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  resize(); tick();
+})();
+
+/* ============================================================================
+   3. HERO SCROLL SEQUENCE (100% preserved original engine)
+============================================================================ */
+(function hero(){
+  const hero = document.getElementById('hero');
+  const faces = [...document.querySelectorAll('.face')];
+  const openL = document.getElementById('openLayer');
+  const litL = document.getElementById('openLitLayer');
+  const acr = document.getElementById('acrylicLayer');
+  const title = document.getElementById('heroTitle');
+  const chip = document.getElementById('sideChip');
+  const cue = document.getElementById('scrollCue');
+  const glow = document.getElementById('floorGlow');
+  const steps = [...document.querySelectorAll('.step')];
+  const stage = document.getElementById('stage');
+  const callouts = ['c1','c2','c3','c4'].map(id => document.getElementById(id));
+
+  const ROT_END   = 0.50;
+  const OPEN_END  = 0.60;
+  const LIT_END   = 0.67;
+  const ZOOM_END  = 0.84;
+
+  const SIDE_LABELS = ['Front · Welcome Alumni','Right · Golden Waves','Back · NITK Global Convention ’26','Left · Golden Waves'];
+  const R = 140;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  let target = 0, current = 0;
+
+  function readScroll(){
+    if (document.getElementById('homePage').style.display === 'none') return;
+    const r = hero.getBoundingClientRect();
+    const total = hero.offsetHeight - innerHeight;
+    target = clamp(-r.top / total);
+  }
+
+  function render(p){
+    const u = seg(p, 0, ROT_END) * 4;
+    const k = Math.min(3, Math.floor(u));
+    const f = u - k;
+    const turn = k < 3 ? ease(clamp((f - 0.45) / 0.55)) : 0;
+    const angle = 90 * (k + turn);
+
+    const unbox = seg(p, ROT_END, OPEN_END);
+    faces.forEach(face => {
+      let d = angle - (+face.dataset.angle);
+      d = ((d + 540) % 360) - 180;
+      const vis = clamp(1 - Math.abs(d) / 60);
+      const fadeOut = (+face.dataset.angle === 270) ? (1 - ease(unbox)) : 1;
+      face.style.opacity = (vis * fadeOut).toFixed(3);
+      face.style.transform = `translateZ(${-R}px) rotateY(${-d}deg) translateZ(${R}px) scale(${1 + 0.05 * ease(unbox)})`;
+      face.style.filter = `brightness(${(1 - Math.abs(d) / 220).toFixed(3)})`;
+    });
+
+    const e1 = ease(unbox);
+    const lit = ease(seg(p, OPEN_END, LIT_END));
+    const zoom = ease(seg(p, LIT_END, ZOOM_END));
+    openL.style.opacity = (e1 * (1 - lit)).toFixed(3);
+    openL.style.transform = `translateY(${(1 - e1) * 40}px) scale(${0.9 + 0.1 * e1})`;
+    openL.style.clipPath = `inset(${(1 - e1) * 35}% 0 0 0 round 8px)`;
+
+    litL.style.opacity = (lit * (1 - clamp(zoom * 1.4))).toFixed(3);
+    litL.style.transformOrigin = '50% 60%';
+    litL.style.transform = `scale(${1 + zoom * 1.6})`;
+
+    const acrIn = ease(seg(p, LIT_END + 0.05, ZOOM_END));
+    acr.style.opacity = acrIn.toFixed(3);
+    acr.style.transform = `scale(${0.7 + 0.42 * acrIn}) translateY(${(1 - acrIn) * 30}px)`;
+    acr.style.pointerEvents = acrIn > 0.6 ? 'auto' : 'none';
+    acr.querySelector('.click-hint').style.opacity = clamp((p - ZOOM_END) / 0.04).toFixed(2);
+
+    callouts.forEach((c, i) => {
+      const on = p > ZOOM_END + i * 0.025;
+      c.classList.toggle('show', on);
+      c.style.transform = on ? 'none' : `translateX(${i < 2 ? -20 : 20}px)`;
+    });
+
+    title.style.opacity = (1 - seg(p, 0.02, 0.10)).toFixed(3);
+    title.style.transform = `translateY(${-seg(p, 0.02, 0.10) * 30}px)`;
+    cue.style.opacity = (1 - seg(p, 0, 0.04)).toFixed(3);
+    const intro = ease(seg(p, 0.0, 0.10));
+    stage.style.transform = `translateY(${(1 - intro) * 11}vh) scale(${0.74 + 0.26 * intro})`;
+    glow.style.opacity = (0.6 + 0.4 * lit).toFixed(2);
+
+    let stepIdx, label;
+    if (p < ROT_END){ stepIdx = Math.round(angle / 90) % 4; label = SIDE_LABELS[stepIdx]; }
+    else if (p < LIT_END){ stepIdx = 4; label = p < OPEN_END ? 'Unboxing…' : 'Let there be light'; }
+    else { stepIdx = 5; label = p < ZOOM_END ? 'Zooming into the lighthouse' : 'Laser-etched acrylic · edge-lit stand'; }
+    if (chip.textContent !== label) chip.textContent = label;
+    chip.style.opacity = p > ZOOM_END ? 0 : 1;
+    steps.forEach((s, i) => s.classList.toggle('on', i === stepIdx));
+  }
+
+  function loop(){
+    readScroll();
+    current += (target - current) * 0.14;
+    if (Math.abs(target - current) < 0.0005) current = target;
+    render(current);
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  const openBeach = () => openModal('beachModal');
+  acr.addEventListener('click', openBeach);
+  acr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBeach(); } });
+})();
+
+/* ============================================================================
+   4. SCROLL REVEAL
+============================================================================ */
+(function reveal(){
+  document.querySelectorAll('.reveal-group').forEach(group => {
+    [...group.querySelectorAll(':scope .reveal, :scope.reveal')].forEach((el, i) => {
+      el.style.transitionDelay = (0.18 + i * 0.14) + 's';
+    });
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* ============================================================================
+   5. ACCORDION
+============================================================================ */
+document.querySelectorAll('.acc-item').forEach(item => {
+  item.querySelector('.acc-btn').addEventListener('click', () => {
+    const willOpen = !item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(o => { o.classList.remove('open'); o.querySelector('.acc-btn').setAttribute('aria-expanded','false'); });
+    if (willOpen){ item.classList.add('open'); item.querySelector('.acc-btn').setAttribute('aria-expanded','true'); }
+  });
+});
+
+/* ============================================================================
+   6. TEAM GRID
+============================================================================ */
+(function team(){
+  const grid = document.getElementById('teamGrid');
+  const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  TEAM.forEach(m => {
+    const card = document.createElement('article');
+    card.className = 'glass p-6 reveal';
+    card.innerHTML = `
+      <div class="flex items-center gap-4">
+        <div class="avatar">${m.photo ? `<img src="${m.photo}" alt="${m.name}">` : initials(m.name)}</div>
+        <div><div style="font-weight:600;font-size:1.05rem">${m.name}</div><div class="cap text-gold" style="letter-spacing:.12em;font-size:.7rem">NITK GC'26 Souvenir Team</div></div>
+      </div>
+      ${m.quote ? `<p class="text-muted" style="font-size:.9rem;line-height:1.6;margin:1rem 0 0;font-style:italic">\u201C${m.quote}\u201D</p>` : ''}`;
+    grid.appendChild(card);
+    const img = card.querySelector('img');
+    if (img) img.addEventListener('error', () => { img.replaceWith(document.createTextNode(initials(m.name))); }, { once: true });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  [...grid.children].forEach((c, i) => { c.style.transitionDelay = (0.15 + (i % 3) * 0.16 + Math.floor(i / 3) * 0.08) + 's'; io.observe(c); });
+})();
+
+/* ============================================================================
+   7. OTHER NITK DESIGNS SUBPAGE — CATALOG + FILTER + LIGHTBOX
+============================================================================ */
+let activePreview = null;
+(function otherDesigns(){
+  const filtersEl = document.getElementById('designFilters');
+  const gridEl = document.getElementById('otherDesignsGrid');
+  const cats = ['All', 'Campus and Coastal', 'Student life and Clubs', 'Alumni and Events'];
+  let active = 'All';
+
+  function renderFilters(){
+    filtersEl.innerHTML = '';
+    cats.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'filter-btn' + (c === active ? ' on' : '');
+      b.textContent = c;
+      b.onclick = () => { active = c; renderFilters(); renderGrid(); };
+      filtersEl.appendChild(b);
+    });
+  }
+
+  function renderGrid(){
+    gridEl.innerHTML = '';
+    const list = active === 'All' ? OTHER_DESIGNS : OTHER_DESIGNS.filter(d => d.cat === active);
+    list.forEach(d => {
+      const card = document.createElement('article');
+      card.className = 'glass design-card';
+      card.innerHTML = `
+        <div class="design-imgbox" role="button" tabindex="0" aria-label="Preview ${d.title}">
+          <span class="design-tag">${d.cat}</span>
+          <img src="${d.src}" alt="${d.title}" loading="lazy" />
+        </div>
+        <div class="p-6" style="display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:14px">
+          <div>
+            <h3 class="font-display" style="font-size:1.02rem;margin:0">${d.title}</h3>
+            <p class="text-muted" style="font-size:.84rem;margin:.45rem 0 0;line-height:1.55">${d.desc}</p>
+          </div>
+          <div class="flex gap-2 wrap-row">
+            <button class="btn-gold" data-order="${d.title}" style="padding:.46rem .9rem;font-size:.8rem">Request Order</button>
+            <button class="btn-ghost" data-pv="${d.id}" style="padding:.46rem .85rem;font-size:.8rem">Preview</button>
+          </div>
+        </div>`;
+      attachFallback(card.querySelector('img'));
+      card.querySelector('.design-imgbox').onclick = () => openPreview(d);
+      card.querySelector('[data-pv]').onclick = () => openPreview(d);
+      card.querySelector('[data-order]').onclick = () => orderSpecificDesign(d.title);
+      gridEl.appendChild(card);
+    });
+  }
+
+  function openPreview(d){
+    activePreview = d;
+    document.getElementById('pvCat').textContent = d.cat;
+    document.getElementById('pvTitle').textContent = d.title;
+    document.getElementById('pvDesc').textContent = d.desc;
+    const im = document.getElementById('pvImg');
+    im.src = d.src; im.alt = d.title;
+    openModal('previewModal');
+  }
+
+  document.getElementById('pvOrder').onclick = () => {
+    closeModal(document.getElementById('previewModal'));
+    if (activePreview) orderSpecificDesign(activePreview.title);
+  };
+  document.getElementById('pvCustom').onclick = () => {
+    closeModal(document.getElementById('previewModal'));
+    if (activePreview) document.getElementById('cIdea').value = `Inspired by "${activePreview.title}" — `;
+    openModal('customModal');
+  };
+
+  renderFilters();
+  renderGrid();
+})();
+
+/* ============================================================================
+   8. MODALS
+============================================================================ */
+let lastFocus = null;
+function openModal(id){
+  lastFocus = document.activeElement;
+  const m = document.getElementById(id);
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (id === 'beachModal') buildGallery();
+  setTimeout(() => (m.querySelector('input,select,button') || m).focus(), 50);
+}
+function closeModal(m){
+  m.classList.remove('open');
+  if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+document.addEventListener('click', e => {
+  const opener = e.target.closest('[data-open]');
+  if (opener){ e.preventDefault(); openModal(opener.dataset.open); document.getElementById('mobileMenu').classList.remove('open'); return; }
+  const closer = e.target.closest('[data-close]');
+  if (closer){ closeModal(closer.closest('.modal')); return; }
+  if (e.target.classList.contains('modal')) closeModal(e.target);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = document.querySelector('.modal.open'); if (m) closeModal(m); } });
+
+/* Beach gallery */
+let galleryBuilt = false;
+function buildGallery(){
+  if (galleryBuilt) return; galleryBuilt = true;
+  const main = document.getElementById('galMain'), thumbs = document.getElementById('galThumbs');
+  const ok = [];
+  let pending = BEACH_PHOTOS.length;
+  BEACH_PHOTOS.forEach((ph, idx) => {
+    const probe = new Image();
+    probe.onload = () => { ok[idx] = ph; done(); };
+    probe.onerror = () => done();
+    probe.src = ph.src;
+  });
+  function show(ph){
+    main.innerHTML = `<img src="${ph.src}" alt="${ph.caption}">`;
+    document.getElementById('galCap').textContent = ph.caption;
+    [...thumbs.children].forEach(t => t.classList.toggle('on', t.dataset.src === ph.src));
+  }
+  function done(){
+    if (--pending) return;
+    const list = ok.filter(Boolean);
+    if (!list.length){ main.innerHTML = '<div class="img-missing">Add assets/nitk-beach.jpg to show the NITK beach photo here</div>'; return; }
+    if (list.length > 1) list.forEach(ph => {
+      const t = document.createElement('div'); t.className = 'thumb'; t.dataset.src = ph.src;
+      t.innerHTML = `<img src="${ph.src}" alt="">`; t.onclick = () => show(ph); thumbs.appendChild(t);
+    });
+    show(list[0]);
+  }
+}
+
+/* Shared decorative QR pass generator */
+function drawPassCode(canvasEl, seed){
+  const g = canvasEl.getContext('2d'), N = 14, s = canvasEl.width / N;
+  let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
+  g.fillStyle = '#f6ecd2'; g.fillRect(0, 0, canvasEl.width, canvasEl.height); g.fillStyle = '#14110b';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (rnd() > .52) g.fillRect(x * s, y * s, s, s);
+  [[0,0],[N-4,0],[0,N-4]].forEach(([x,y]) => {
+    g.fillStyle = '#14110b'; g.fillRect(x*s, y*s, 4*s, 4*s);
+    g.fillStyle = '#f6ecd2'; g.fillRect((x+.7)*s, (y+.7)*s, 2.6*s, 2.6*s);
+    g.fillStyle = '#c98d2c'; g.fillRect((x+1.3)*s, (y+1.3)*s, 1.4*s, 1.4*s);
+  });
+}
+
+/* ============================================================================
+   9. RESERVATION & ORDER FLOW (Alumni + NITK Campus)
+============================================================================ */
+let orderSpecificDesign = () => {};
+(function reservation(){
+  const $ = id => document.getElementById(id);
+  const designSel = $('rDesign'), batch = $('rBatch'), branch = $('rBranch'), form = $('resForm');
+
+  designSel.innerHTML = ["NITK GC'26 ALUMNI Souvenir (Lighthouse Edition)", ...OTHER_DESIGNS.map(d => d.title)]
+    .map(t => `<option>${t}</option>`).join('');
+
+  batch.innerHTML = '<option value="">Select year or campus role</option>' +
+    '<option value="Student">Current NITK Student (On Campus)</option>' +
+    '<option value="Faculty">NITK Faculty / Staff</option>' +
+    Array.from({ length: 2026 - 1965 + 1 }, (_, i) => 2026 - i).map(y => `<option>${y}</option>`).join('');
+
+  branch.innerHTML = '<option value="">Select branch</option>' + BRANCHES.map(b => `<option>${b}</option>`).join('');
+
+  function go(step){
+    form.querySelectorAll('[data-panel]').forEach(p => p.style.display = (+p.dataset.panel === step) ? '' : 'none');
+    document.querySelectorAll('#resSteps [data-s]').forEach(s => s.style.color = (+s.dataset.s <= step) ? 'var(--gold)' : '');
+  }
+  go(1);
+
+  orderSpecificDesign = title => { designSel.value = title; go(1); openModal('reserveModal'); };
+  $('toCustomFromRes').onclick = () => { closeModal($('reserveModal')); openModal('customModal'); };
+
+  $('toStep2').onclick = () => {
+    let ok = true;
+    $('eName').textContent = $('rName').value.trim().length < 2 ? (ok = false, 'Please enter your name.') : '';
+    $('eBatch').textContent = !batch.value ? (ok = false, 'Select your batch or campus role.') : '';
+    $('eBranch').textContent = !branch.value ? (ok = false, 'Select your branch.') : '';
+    if (ok) go(2);
+  };
+  $('back1').onclick = () => go(1);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const pref = form.querySelector('input[name="pref"]:checked');
+    $('ePref').textContent = pref ? '' : 'Choose how you would like to collect it.';
+    if (!pref) return;
+    const codeTag = /^\d{4}$/.test(batch.value) ? batch.value.slice(-2) : 'NK';
+    const id = 'GC26-' + codeTag + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    $('pId').textContent = id;
+    $('pDesign').textContent = designSel.value;
+    $('pName').textContent = $('rName').value.trim();
+    $('pBB').textContent = `${batch.value} · ${branch.value}`;
+    $('pPref').textContent = pref.value;
+    drawPassCode($('pCode'), id);
+    go(3);
+  });
+
+  $('resNew').onclick = () => { form.reset(); ['eName','eBatch','eBranch','ePref'].forEach(i => $(i).textContent = ''); go(1); };
+})();
+
+/* ============================================================================
+   10. CUSTOM DESIGN REQUEST FLOW
+============================================================================ */
+(function customDesign(){
+  const $ = id => document.getElementById(id);
+  $('cRef').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f){ $('cRefWrap').style.display = 'none'; return; }
+    const rd = new FileReader();
+    rd.onload = ev => { $('cRefImg').src = ev.target.result; $('cRefWrap').style.display = 'block'; };
+    rd.readAsDataURL(f);
+  });
+  $('customForm').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const name = $('cName').value.trim(), affil = $('cAffil').value.trim(), idea = $('cIdea').value.trim();
+    $('ecName').textContent = name.length < 2 ? (ok = false, 'Please enter your name.') : '';
+    $('ecAffil').textContent = affil.length < 2 ? (ok = false, 'Enter your batch, roll no., or club.') : '';
+    $('ecIdea').textContent = idea.length < 8 ? (ok = false, 'Please briefly describe your custom idea.') : '';
+    if (!ok) return;
+    const id = 'NITK-CUST-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    $('ctId').textContent = id;
+    $('ctName').textContent = `${name} · ${affil}`;
+    $('ctMeta').textContent = `${$('cTheme').value} · ${$('cGlow').value}`;
+    const etch = $('cEtch').value.trim();
+    $('ctBrief').textContent = idea + (etch ? ` (Etch text: "${etch}")` : '');
+    drawPassCode($('ctCode'), id + name);
+    $('customFields').style.display = 'none';
+    $('customDone').style.display = 'block';
+  });
+  $('customNew').onclick = () => {
+    $('customForm').reset();
+    $('cRefWrap').style.display = 'none';
+    $('customDone').style.display = 'none';
+    $('customFields').style.display = 'block';
+  };
+})();
+
+/* ============================================================================
+   11. ETCHING-vs-REALITY SLIDER + LIGHT SWITCH + BAND PARALLAX (Preserved)
+============================================================================ */
+(function compare(){
+  const box = document.getElementById('compare'); if (!box) return;
+  const range = box.querySelector('input');
+  const set = v => box.style.setProperty('--pos', v + '%');
+  range.addEventListener('input', () => { touched = true; set(range.value); });
+  let touched = false;
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting || touched) return; io.disconnect();
+    const keys = [50, 78, 22, 50], dur = 2600, t0 = performance.now() + 900;
+    (function step(now){
+      if (touched) return;
+      const t = Math.min(1, Math.max(0, (now - t0) / dur)), seg = t * 3, i = Math.min(2, Math.floor(seg)), f = seg - i;
+      const e = f < .5 ? 2*f*f : 1 - Math.pow(-2*f + 2, 2)/2;
+      const v = keys[i] + (keys[i+1] - keys[i]) * e; set(v); range.value = v;
+      if (t < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }, { threshold: .5 });
+  io.observe(box);
+})();
+
+(function lightSwitch(){
+  const btn = document.getElementById('lightToggle'); if (!btn) return;
+  const stage = document.getElementById('switchStage');
+  const off = document.getElementById('swOff'), on = document.getElementById('swOn');
+  const label = document.getElementById('swLabel');
+  let busy = false;
+  function toggle(){
+    if (busy) return; busy = true;
+    const turnOn = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', turnOn);
+    const [from, to] = turnOn ? [off, on] : [on, off];
+    if (turnOn) stage.classList.add('flash');
+    from.style.opacity = 0; from.style.transform = 'scale(.96)';
+    setTimeout(() => {
+      to.style.opacity = 1; to.style.transform = 'scale(1)';
+      stage.classList.remove('flash');
+      label.textContent = turnOn ? 'Light on · warm edge glow' : 'Light off · tap to switch on';
+      setTimeout(() => busy = false, 400);
+    }, 380);
+  }
+  btn.addEventListener('click', toggle);
+  stage.addEventListener('click', toggle);
+  stage.style.cursor = 'pointer';
+})();
+
+(function band(){
+  const bg = document.getElementById('bandBg'); if (!bg) return;
+  const sec = bg.parentElement;
+  function upd(){
+    const r = sec.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) bg.style.setProperty('--py', ((r.top + r.height/2 - innerHeight/2) * -0.12).toFixed(1) + 'px');
+    requestAnimationFrame(upd);
+  }
+  upd();
+})();
+
+/* ============================================================================
+   12. NAV + SUBPAGE SWITCHING ('Other NITK Designs' ⇆ Main Showcase)
+============================================================================ */
+(function nav(){
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  const home = document.getElementById('homePage'), designs = document.getElementById('otherDesignsPage');
+  const links = [...document.querySelectorAll('.nav a.navlink')];
+
+  btn.onclick = () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); };
+
+  function showPage(page, hash){
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    const isDesigns = page === 'designs';
+    home.style.display = isDesigns ? 'none' : 'block';
+    designs.classList.toggle('active', isDesigns);
+    links.forEach(l => l.classList.toggle('active', isDesigns && l.dataset.page === 'designs'));
+    if (isDesigns){
+      history.replaceState(null, '', '#other-designs');
+      scrollTo({ top: 0, behavior: 'instant' });
+    } else if (hash && hash !== '#hero'){
+      history.replaceState(null, '', hash);
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      history.replaceState(null, '', '#hero');
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', e => {
+      const p = el.dataset.page;
+      const href = el.getAttribute('href') || '';
+      if (p === 'designs'){ e.preventDefault(); showPage('designs'); }
+      else if (designs.classList.contains('active')){ e.preventDefault(); showPage('home', href); }
+      else { menu.classList.remove('open'); }
+    });
+  });
+
+  if (location.hash === '#other-designs') showPage('designs');
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!designs.classList.contains('active') && e.isIntersecting)
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['packaging','acrylic','about','team'].forEach(id => io.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>
